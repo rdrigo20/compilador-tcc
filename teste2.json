@@ -1,0 +1,27 @@
+{
+  "interfaces": {
+    "wan": "eth0",
+    "lan": "eth1"
+  },
+  "lan_network": "192.168.1.0/24",
+  "policies": {
+    "input": "DROP",
+    "forward": "DROP",
+    "output": "ACCEPT"
+  },
+  "nat": true,
+  "lan_free_internet": false,
+  "connection_states": ["ESTABLISHED", "RELATED"],
+  "drop_invalid": true,
+  "services": [
+    {
+      "name": "Servidor Web Interno",
+      "port": 80,
+      "protocol": "tcp",
+      "chain": "FORWARD",
+      "internal_ip": "192.168.1.50",
+      "allowed_from": ["any"]
+    }
+  ],
+  "blocked_ips": ["10.0.0.50"]
+}

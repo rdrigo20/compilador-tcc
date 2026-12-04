@@ -169,6 +169,7 @@ std::string compilarRegras(const json& cfg) {
         out << "\n";
     }
 
+    
     // Liberação de Serviços e Port Forwarding (services)
     if (cfg.contains("services") && cfg["services"].is_array() && !cfg["services"].empty()) {
         out << "# 8. Regras de Servicos e Redirecionamento de Portas\n";

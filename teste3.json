@@ -1,0 +1,64 @@
+{
+  "interfaces": {
+    "wan": "eth0",
+    "lan": "eth1"
+  },
+  "lan_network": "192.168.1.0/24",
+  "policies": {
+    "input": "DROP",
+    "forward": "DROP",
+    "output": "ACCEPT"
+  },
+  "nat": true,
+  "lan_free_internet": true,
+  "connection_states": [
+    "ESTABLISHED",
+    "RELATED"
+  ],
+  "drop_invalid": true,
+  "services": [
+    {
+      "name": "SSH Roteador (Admin)",
+      "port": 22,
+      "protocol": "tcp",
+      "chain": "INPUT",
+      "allowed_from": [
+        "lan"
+      ]
+    },
+    {
+      "name": "VPN da Empresa",
+      "port": 51820,
+      "protocol": "udp",
+      "chain": "INPUT",
+      "allowed_from": [
+        "any"
+      ]
+    },
+    {
+      "name": "Servidor Web Interno (HTTP)",
+      "port": 80,
+      "protocol": "tcp",
+      "chain": "FORWARD",
+      "internal_ip": "192.168.1.50",
+      "allowed_from": [
+        "any"
+      ]
+    },
+    {
+      "name": "Banco de Dados Interno",
+      "port": 5432,
+      "protocol": "tcp",
+      "chain": "FORWARD",
+      "internal_ip": "192.168.1.50",
+      "allowed_from": [
+        "203.0.113.15/32"
+      ]
+    }
+  ],
+  "blocked_ips": [
+    "198.51.100.23/32",
+    "203.0.113.89/32",
+    "185.220.101.0/24"
+  ]
+}

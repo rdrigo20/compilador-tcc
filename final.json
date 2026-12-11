@@ -1,0 +1,63 @@
+{
+  "interfaces": {
+    "wan": "enp0s3",
+    "lan": "enp0s8"
+  },
+  "lan_network": "10.10.0.0/24",
+  "policies": {
+    "input": "DROP",
+    "forward": "DROP",
+    "output": "ACCEPT"
+  },
+  "nat": true,
+  "lan_free_internet": true,
+  "connection_states": [
+    "ESTABLISHED",
+    "RELATED"
+  ],
+  "drop_invalid": true,
+  "services": [
+    {
+      "name": "SSH Roteador",
+      "port": 22,
+      "protocol": "tcp",
+      "chain": "INPUT",
+      "allowed_from": [
+        "lan"
+      ]
+    },
+    {
+      "name": "Servidor NTP",
+      "port": 123,
+      "protocol": "udp",
+      "chain": "INPUT",
+      "allowed_from": [
+        "any"
+      ]
+    },
+    {
+      "name": "Portal HTTPS",
+      "port": 443,
+      "protocol": "tcp",
+      "chain": "FORWARD",
+      "internal_ip": "10.10.0.15",
+      "allowed_from": [
+        "any"
+      ]
+    },
+    {
+      "name": "Acesso RDP Interno",
+      "port": 3389,
+      "protocol": "tcp",
+      "chain": "FORWARD",
+      "internal_ip": "10.10.0.25",
+      "allowed_from": [
+        "200.150.40.12/32"
+      ]
+    }
+  ],
+  "blocked_ips": [
+    "45.33.32.156/32",
+    "172.16.80.0/24"
+  ]
+}
